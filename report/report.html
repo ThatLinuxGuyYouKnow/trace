@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Trace report</title><style>
+@page{size:A4;margin:18mm 16mm}
+*{box-sizing:border-box}
+body{font:11pt/1.55 Inter,"Noto Sans",system-ui,sans-serif;color:#0f172a;margin:0}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always}
+.cover img{width:90px;margin-bottom:24px}
+.cover h1{font-size:54pt;letter-spacing:-.03em;margin:0;line-height:1}
+.cover .t{font-size:17pt;color:#64748b;margin:10px 0 40px}
+.cover .m{color:#2563eb;font-weight:700;letter-spacing:.1em;font-size:10pt;text-transform:uppercase}
+h2{font-size:20pt;letter-spacing:-.02em;margin:26px 0 8px;color:#1e40af;page-break-after:avoid}
+h3{font-size:12pt;margin:18px 0 4px;page-break-after:avoid}
+p{margin:0 0 9px}ul,ol{margin:4px 0 10px;padding-left:20px}li{margin-bottom:3px}
+code{font:9.5pt ui-monospace,monospace;background:#eff6ff;color:#1e40af;padding:1px 5px;border-radius:4px}
+.eyebrow{font-size:9pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#2563eb;margin:0}
+.call{background:linear-gradient(145deg,#2563eb,#1e40af);color:#fff;border-radius:14px;padding:16px 20px;margin:12px 0}
+.call p{margin:0}
+table{page-break-inside:avoid;border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:10pt}
+th,td{border:1px solid #e2e8f0;padding:6px 10px;text-align:left;vertical-align:top}th{background:#eff6ff;color:#1e40af}
+img.shot{width:100%;border:1px solid #e2e8f0;border-radius:10px;margin:8px 0}
+.cap{font-size:9pt;color:#64748b;margin-top:-2px}
+.flow{display:flex;gap:8px;margin:10px 0 14px}
+.flow div{flex:1;background:#eff6ff;border-radius:10px;padding:10px;font-size:10pt}.flow b{display:block;color:#1e40af}
+.nb{page-break-inside:avoid}
+</style></head><body>
+
+<div class="cover">
+<img src="../screenshots/logo.svg">
+<p class="m">Project report</p>
+<h1>Trace</h1>
+<p class="t">Source-grounded claim verification</p>
+<p>What it does, what it is, and how it works.</p>
+</div>
+
+<p class="eyebrow">1. Overview</p>
+<h2 style="margin-top:4px">What Trace does</h2>
+<p>Trace checks a claim against real sources. A user pastes a claim, a link to the post or article, or both. Trace reads the linked page, searches the web for outside evidence, and returns a verdict with a short explanation and the sources it used.</p>
+<div class="call"><p><b>The idea:</b> a verdict is only useful if you can check it. Every Trace result sits next to the pages it is based on, and the model may only use evidence Trace collected. If the sources do not settle the question, the answer is "unverifiable".</p></div>
+<h3>The four verdicts</h3>
+<table><tr><th>Verdict</th><th>Meaning</th></tr>
+<tr><td>Supported</td><td>The evidence backs the claim.</td></tr>
+<tr><td>False</td><td>The evidence contradicts the claim.</td></tr>
+<tr><td>Needs context</td><td>The claim is partly right, misleading or missing key detail.</td></tr>
+<tr><td>Unverifiable</td><td>The gathered evidence does not support an answer either way.</td></tr></table>
+<h3>Who it is for</h3>
+<p>Anyone who has looked at a forwarded message, a screenshot or a headline and wondered whether it is true. It handles the slow part of fact checking: finding sources, reading them and summarising what they say.</p>
+
+<h2>What Trace is</h2>
+<p>Trace is a small web app. It has a browser interface and one backend endpoint. It has no runtime dependencies, so it starts with <code>npm start</code> on port 3000. It relies on two outside services, both called over HTTPS with API keys held in a gitignored <code>.env</code> file.</p>
+<table><tr><th>Part</th><th>Choice</th></tr>
+<tr><td>Server</td><td>Node.js, built-in <code>http</code> module, no packages</td></tr>
+<tr><td>Web scraping and search</td><td>Firecrawl API v2 (<code>/scrape</code> and <code>/search</code>)</td></tr>
+<tr><td>Reasoning model</td><td><code>nvidia/nemotron-3.5-lightning-free</code> through the Vercel AI Gateway</td></tr>
+<tr><td>Frontend</td><td>Plain HTML, CSS and JavaScript in <code>public/</code></td></tr>
+<tr><td>Tests</td><td>Node's built-in test runner (2 tests)</td></tr>
+<tr><td>Demo video</td><td>HyperFrames with a Kokoro voiceover, using live runs</td></tr></table>
+
+<div class="nb"><h3>The interface</h3>
+<img class="shot" src="../screenshots/3-result.png">
+<p class="cap">A live result: the verdict card on the right, numbered source cards below it, and the input box and example claims on the left.</p></div>
+
+<h2>How it works</h2>
+<h3>The pipeline</h3>
+<div class="flow"><div><b>1. Read</b>Scrape the linked page with Firecrawl.</div><div><b>2. Search</b>Search the web for outside sources on the claim.</div><div><b>3. Weigh</b>Send the evidence to the model for a verdict.</div><div><b>4. Cite</b>Map the model's citations back to real URLs.</div></div>
+<ol>
+<li><b>Request.</b> The browser sends <code>POST /api/investigate</code> with a claim and an optional link. The server rejects an empty request, a link that does not start with http or https, and bodies over 100 KB.</li>
+<li><b>Read.</b> If a link is given, Firecrawl scrapes it as markdown, main content only. The text is cut to 6,000 characters.</li>
+<li><b>Search.</b> Trace searches for the claim text, or the page title when no claim is given. It asks for up to 4 results, each with its page content cut to 2,500 characters. The linked page is skipped if it appears in the results. If the search fails but the page was read, Trace continues with the page alone. If nothing could be gathered, it returns an error.</li>
+<li><b>Weigh.</b> All documents are numbered and placed in one prompt. The model is told to judge the claim using only that evidence, to reply only with JSON, to cite only indexes that exist, and not to invent facts. Temperature is 0.1 to keep answers steady. If the user gave only a link, the model first extracts the main claim from the page.</li>
+<li><b>Parse and cite.</b> The server removes reasoning tags and extracts the JSON. An unknown verdict label becomes "unverifiable". Source indexes the model cites are turned back into real titles and URLs, and any index that does not exist is dropped. If the model cites nothing valid, all gathered documents are listed.</li>
+<li><b>Respond.</b> The reply holds the claim, verdict, headline, summary, sources, model name, elapsed seconds and a timestamp.</li></ol>
+
+<h3>What the model returns</h3>
+<p><code>{ claim, verdict, headline, summary, sources: [{ index, note }] }</code></p>
+<p>The server then replaces each <code>index</code> with the matching title and URL, so the interface shows real pages and never a model-written link.</p>
+
+<h3>The interface in detail</h3>
+<ul>
+<li><b>Composer box.</b> One box holds the claim and an optional link. Ctrl+Enter submits. Clear appears once something is typed.</li>
+<li><b>Examples.</b> Three one-click example claims fill the box.</li>
+<li><b>Empty state.</b> A ghost of the final result, with the same layout as the finished card, plus a three-step legend (Read, Search, Weigh).</li>
+<li><b>Loading.</b> Progress steps shown while a check runs. They advance on a 15 second timer, so they do not reflect live server progress.</li>
+<li><b>Result.</b> A blue verdict card with a colored dot (green, red, amber or grey), the headline, the summary and the checked claim, followed by numbered source cards that open in a new tab.</li>
+<li><b>Safety in the page.</b> All model and source text is HTML-escaped before display, and only http and https source links are made clickable.</li></ul>
+
+<h2>Performance and results</h2>
+<p>A check takes roughly 25 to 60 seconds. The time goes to scraping, searching and the model call. Live runs on this build:</p>
+<table><tr><th>Claim</th><th>Verdict</th><th>Sources</th><th>Time</th></tr>
+<tr><td>The Great Wall of China is visible from space</td><td>False</td><td>2</td><td>24.5 s</td></tr>
+<tr><td>Humans only use 10% of their brains</td><td>False</td><td>3</td><td>37.8 s</td></tr>
+<tr><td>A rumor about a bridge closing (demo)</td><td>Unverifiable</td><td>4</td><td>47.2 s</td></tr></table>
+
+<h2>Limits and next steps</h2>
+<h3>Known limits</h3>
+<ul>
+<li>It is slow, because the scrape, the search and the model run one after another.</li>
+<li>Quality depends on what Firecrawl finds and on a free model. A weak or missing source set gives a weaker verdict.</li>
+<li>It reads text only. Images and screenshots are not accepted.</li>
+<li>Page text is truncated, so a long article may be only partly read.</li>
+<li>It does not rate how reliable each source is. It reports what the sources say.</li>
+<li>Results are not saved, and there is no user login.</li></ul>
+<h3>What comes next</h3>
+<ul>
+<li>Run scrape and search in parallel and stream real progress to the page.</li>
+<li>Accept screenshots and photos as input.</li>
+<li>Show source-quality signals, such as primary records versus commentary, and flag when sources disagree.</li>
+<li>Add a browser extension and shareable result links.</li></ul>
+
+<h2>Running it</h2>
+<ol><li>Put <code>FIRE_CRAWL_API_KEY</code> and <code>VERCEL_API_KEY</code> in <code>.env</code>.</li>
+<li>Run <code>npm start</code> and open <code>http://localhost:3000</code>.</li>
+<li>Run <code>npm test</code> for the unit tests.</li></ol>
+</body></html>
