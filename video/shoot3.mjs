@@ -1,0 +1,11 @@
+import puppeteer from '/home/alabi-ayobami/.nvm/versions/node/v24.14.1/lib/node_modules/hyperframes/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+const exe='/home/alabi-ayobami/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.107/chrome-headless-shell-linux64/chrome-headless-shell';
+const b=await puppeteer.launch({executablePath:exe,args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:810,deviceScaleFactor:2});
+await p.goto('http://localhost:3111');
+const shot=n=>p.screenshot({path:`video/shots/${n}.png`});
+await shot('1-empty');
+await p.type('#claim','Scientists confirm humans only use 10% of their brains.'); await shot('2-claim');
+await p.type('#url','https://en.wikipedia.org/wiki/Ten_percent_of_the_brain_myth');
+await p.$eval('#url',e=>{e.scrollLeft=0});
+await shot('3-both'); await b.close();

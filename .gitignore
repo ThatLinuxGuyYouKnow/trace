@@ -1,2 +1,5 @@
 .env
 node_modules
+video/work
+video/demo/.hyperframes
+video/demo/renders

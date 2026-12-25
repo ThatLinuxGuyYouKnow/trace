@@ -14,10 +14,10 @@ h1 em{font-style:normal;color:var(--blue)}
 .lead{color:var(--mut);margin:0 0 28px;max-width:46ch}
 .composer{border:1.5px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 8px 28px #2563eb12;transition:border-color .15s,box-shadow .15s;overflow:hidden}
 .composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px #2563eb1f,0 8px 28px #2563eb12}
-.composer textarea{border:0;border-radius:0;box-shadow:none!important;padding:22px 24px 12px;font-size:20px;line-height:1.4;letter-spacing:-.01em;resize:none;min-height:120px;background:transparent}
+.composer textarea{outline:none;width:100%;font-family:inherit;border:0;border-radius:0;box-shadow:none!important;padding:22px 24px 12px;font-size:20px;line-height:1.4;letter-spacing:-.01em;resize:none;min-height:120px;background:transparent}
 .composer textarea::placeholder{color:#a3b1c6}
 .linkrow{display:flex;align-items:center;gap:10px;margin:0 16px;padding:0 14px;background:var(--blue-xl);border-radius:12px;color:var(--blue)}
-.linkrow input{border:0;background:transparent;box-shadow:none!important;padding:12px 0;font-size:14px;color:var(--blue-dd)}
+.linkrow input{outline:none;flex:1;min-width:0;font-family:inherit;border:0;background:transparent;box-shadow:none!important;padding:12px 0;font-size:14px;color:var(--blue-dd)}
 .linkrow input::placeholder{color:#7f95bd}
 .actions{display:flex;align-items:center;gap:12px;padding:14px 16px 16px}
 .hint{margin-left:auto;font-size:12px;color:#a3b1c6}

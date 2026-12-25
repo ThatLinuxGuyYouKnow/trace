@@ -1,0 +1,11 @@
+import puppeteer from '/home/alabi-ayobami/.nvm/versions/node/v24.14.1/lib/node_modules/hyperframes/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+const exe='/home/alabi-ayobami/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.107/chrome-headless-shell-linux64/chrome-headless-shell';
+const b=await puppeteer.launch({executablePath:exe,args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:810,deviceScaleFactor:2});
+await p.goto('http://localhost:3111');
+await p.type('#claim','A friend of a friend says the city will close the main bridge next Tuesday.');
+await p.click('#go');
+await p.waitForFunction(()=>document.querySelector('.verdict,.err'),{timeout:150000});
+await new Promise(r=>setTimeout(r,800)); await p.screenshot({path:'video/shots/6-inconclusive.png'});
+console.log(await p.$eval('#out',e=>e.innerText));
+await b.close();
