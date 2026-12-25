@@ -31,7 +31,7 @@ The result is a plain-language headline and summary, plus numbered source cards 
 
 - **Speed.** A check takes 25 to 60 seconds because it scrapes, searches and then reasons. We added progress steps so the wait is readable, but the step timing is a timer, not live server progress.
 - **Keeping the model honest.** Left alone, a model answers from memory. We had to constrain it to the scraped and searched evidence and give it a clear "unverifiable" option.
-- **Structured output from a free model.** The verdict has to parse as JSON every time, so the server validates the response and reports errors instead of showing broken results.
+- **Structured output from a free model.** The verdict has to parse as JSON every time, so the server strips reasoning tags, extracts the JSON, and falls back to "unverifiable" if the verdict label is not one of the four.
 - **Layout bugs.** Our composer-style inputs initially clipped the link field and rendered the claim box in a narrow monospace font. We caught and fixed them while recording the demo.
 
 ## Accomplishments that we're proud of
