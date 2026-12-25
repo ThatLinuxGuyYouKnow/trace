@@ -32,9 +32,22 @@ button[hidden]{display:none}
 .example{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:var(--blue-xl);color:var(--blue-dd);border:1px solid transparent;padding:12px 16px;font-weight:600;font-size:14px}
 .example:hover{border-color:var(--blue);background:var(--blue-l)}.example span{color:var(--blue)}
 /* right side */
-.placeholder{border:1.5px dashed #bfdbfe;border-radius:20px;padding:56px 32px;text-align:center;display:grid;gap:8px;justify-items:center;color:var(--mut)}
-.placeholder b{color:var(--ink)}.placeholder span{max-width:36ch;font-size:14px}
-.ph-icon{width:48px;height:48px;border-radius:50%;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;font-size:22px;font-weight:700}
+.ghost-wrap{display:grid;gap:10px}
+.ghost-card{background:var(--blue-xl);border:1.5px dashed #93c5fd;border-radius:20px;padding:28px;display:grid;gap:12px}
+.g-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.g-badge{border:1.5px solid #93c5fd;color:var(--blue);font-size:12px;font-weight:700;border-radius:99px;padding:3px 12px}
+.g-top .g-line{margin-left:auto}
+.g-line{display:block;height:10px;border-radius:6px;background:#bfdbfe;opacity:.7}
+.g-line.big{height:18px;background:#93c5fd;opacity:.6}
+.w20{width:20%}.w40{width:40%}.w50{width:50%}.w60{width:60%}.w70{width:70%}.w80{width:80%}.w85{width:85%}.w90{width:90%}.w100{width:100%}
+.g-src{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px}
+.g-src b{width:32px;height:32px;border-radius:50%;background:var(--blue-xl);color:#93c5fd;display:grid;place-items:center;font-size:14px;flex:none}
+.g-src div{flex:1;display:grid;gap:8px}
+.g-src .g-line{background:#e2e8f0}
+.how{list-style:none;counter-reset:h;margin:18px 0 0;padding:0;display:grid;gap:10px;color:var(--mut);font-size:14px}
+.how li{counter-increment:h;display:flex;gap:12px;align-items:baseline}
+.how li::before{content:"0" counter(h);font:600 12px ui-monospace,monospace;color:var(--blue)}
+.how b{color:var(--ink)}
 .loading{background:var(--blue-xl);border-radius:20px;padding:32px}
 .loading h3{margin:0 0 16px;color:var(--blue-dd)}
 .step{display:flex;align-items:center;gap:12px;padding:8px 0;color:#93a7c9;font-weight:500}
