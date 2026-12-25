@@ -2,20 +2,23 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trace — claim verification</title><link rel="stylesheet" href="/style.css"></head>
 <body>
-<header><div class="bar"><b class="logo">TRACE</b><span class="tag">Plain, source-grounded claim verification</span><span class="live"><i></i>Live index</span></div></header>
+<header><div class="bar"><span class="logo"><i></i>Trace</span><span class="tag">Source-grounded claim verification</span></div></header>
 <main>
 <section class="left">
-  <h1>Check a claim</h1>
-  <p class="sub">Paste a claim, a link, or both. Trace reads the page, searches for corroboration, and weighs the evidence.</p>
-  <form id="f" class="card">
+  <p class="eyebrow">Fact check</p>
+  <h1>Is it true? <em>Trace it.</em></h1>
+  <p class="lead">Paste a claim, a link, or both. Trace reads the page, searches for corroboration and weighs the evidence.</p>
+  <form id="f" class="panel">
     <label for="claim">Claim or post text</label>
     <textarea id="claim" rows="4" placeholder="e.g. City transit announced all subway lines will close permanently…"></textarea>
-    <label for="url">Article or post link</label>
+    <label for="url">Article or post link <span class="opt">optional</span></label>
     <input id="url" type="url" placeholder="https://example.com/article">
     <div class="actions"><button type="button" id="clear" class="ghost">Clear</button><button id="go" class="primary">Verify claim</button></div>
   </form>
+  <p class="eyebrow ex">Try an example</p>
+  <div class="examples" id="ex"></div>
 </section>
-<section class="right"><div class="card" id="out"><p class="empty">Results appear here.</p></div></section>
+<section class="right" aria-live="polite"><div id="out"><div class="placeholder"><div class="ph-icon">✓</div><b>Your result appears here</b><span>A verdict, a plain summary and the sources behind it. A check takes about a minute.</span></div></div></section>
 </main>
 <script src="/app.js"></script>
 </body></html>
