@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace — claim verification</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="bar"><b class="logo">TRACE</b><span class="tag">Plain, source-grounded claim verification</span><span class="live"><i></i>Live index</span></div></header>
+<main>
+<section class="left">
+  <h1>Check a claim</h1>
+  <p class="sub">Paste a claim, a link, or both. Trace reads the page, searches for corroboration, and weighs the evidence.</p>
+  <form id="f" class="card">
+    <label for="claim">Claim or post text</label>
+    <textarea id="claim" rows="4" placeholder="e.g. City transit announced all subway lines will close permanently…"></textarea>
+    <label for="url">Article or post link</label>
+    <input id="url" type="url" placeholder="https://example.com/article">
+    <div class="actions"><button type="button" id="clear" class="ghost">Clear</button><button id="go" class="primary">Verify claim</button></div>
+  </form>
+</section>
+<section class="right"><div class="card" id="out"><p class="empty">Results appear here.</p></div></section>
+</main>
+<script src="/app.js"></script>
+</body></html>
