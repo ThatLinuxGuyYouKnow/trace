@@ -8,8 +8,11 @@ const examples = [
 ];
 const placeholder = out.innerHTML;
 $('ex').innerHTML = examples.map((e, i) => `<button type="button" class="example" data-i="${i}">${esc(e.t)}<span>→</span></button>`).join('');
-$('ex').onclick = e => { const b = e.target.closest('.example'); if (!b) return; const x = examples[b.dataset.i]; $('claim').value = x.c; $('url').value = x.u; $('claim').focus(); };
-$('clear').onclick = () => { $('claim').value = ''; $('url').value = ''; out.innerHTML = placeholder; };
+$('ex').onclick = e => { const b = e.target.closest('.example'); if (!b) return; const x = examples[b.dataset.i]; $('claim').value = x.c; $('url').value = x.u; $('claim').focus(); sync(); };
+const sync = () => { $('clear').hidden = !($('claim').value || $('url').value); $('claim').style.height = 'auto'; $('claim').style.height = Math.max(120, $('claim').scrollHeight) + 'px'; };
+$('claim').oninput = $('url').oninput = sync;
+$('claim').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('f').requestSubmit(); };
+$('clear').onclick = () => { $('claim').value = ''; $('url').value = ''; out.innerHTML = placeholder; sync(); };
 const steps = ['Reading the linked page', 'Searching for corroboration', 'Weighing the evidence'];
 const loadingHtml = n => `<div class="loading"><h3>Investigating…</h3>${steps.map((s, i) => `<div class="step ${i < n ? 'done' : i === n ? 'on' : ''}"><i></i>${s}</div>`).join('')}</div>`;
 const safe = u => /^https?:\/\//.test(u) ? u : '#';

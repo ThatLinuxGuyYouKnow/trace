@@ -8,12 +8,13 @@
   <p class="eyebrow">Fact check</p>
   <h1>Is it true? <em>Trace it.</em></h1>
   <p class="lead">Paste a claim, a link, or both. Trace reads the page, searches for corroboration and weighs the evidence.</p>
-  <form id="f" class="panel">
-    <label for="claim">Claim or post text</label>
-    <textarea id="claim" rows="4" placeholder="e.g. City transit announced all subway lines will close permanently…"></textarea>
-    <label for="url">Article or post link <span class="opt">optional</span></label>
-    <input id="url" type="url" placeholder="https://example.com/article">
-    <div class="actions"><button type="button" id="clear" class="ghost">Clear</button><button id="go" class="primary">Verify claim</button></div>
+  <form id="f" class="composer">
+    <textarea id="claim" rows="3" aria-label="Claim or post text" placeholder="What did you read or hear?"></textarea>
+    <div class="linkrow">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+      <input id="url" type="url" aria-label="Article or post link" placeholder="Add a source link (optional)">
+    </div>
+    <div class="actions"><button type="button" id="clear" class="ghost" hidden>Clear</button><span class="hint">Ctrl + Enter</span><button id="go" class="primary">Verify claim →</button></div>
   </form>
   <p class="eyebrow ex">Try an example</p>
   <div class="examples" id="ex"></div>
